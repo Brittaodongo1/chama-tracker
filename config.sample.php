@@ -1,9 +1,7 @@
 <?php
-// Copy this file to config.php and fill in your own details.
-// config.php is listed in .gitignore so your password never goes to GitHub.
-return [
-  'host' => 'localhost',
-  'user' => 'root',
-  'pass' => '',
-  'name' => 'chama_tracker',
-];
+// Copy this file to config.php and fill in your real details.
+$DB_HOST = "your_host";
+$DB_USER = "your_username";
+$DB_PASS = "your_password";
+$DB_NAME = "your_database";
+define('LOAN_INTEREST', 10);
