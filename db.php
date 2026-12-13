@@ -1,5 +1,8 @@
 <?php
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require __DIR__ . '/config.php';
 
 function db() {
@@ -14,6 +17,21 @@ function db() {
 
 function e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+}
+
+function is_logged_in() {
+    return !empty($_SESSION['member_id']);
+}
+
+function current_member_name() {
+    return $_SESSION['member_name'] ?? '';
+}
+
+function require_login() {
+    if (!is_logged_in()) {
+        header('Location: login.php');
+        exit;
+    }
 }
 
 function members_list() {

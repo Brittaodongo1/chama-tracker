@@ -23,7 +23,7 @@ h2 { margin-top: 0; color: var(--green); }
 .row .field { min-width: 180px; }
 label, .label { display: block; font-weight: 600; margin-bottom: 6px; }
 label.inline { display: inline-block; font-weight: 400; margin-right: 14px; }
-input[type=text], input[type=email], input[type=tel], input[type=number], input[type=date], select, textarea {
+input[type=text], input[type=email], input[type=tel], input[type=number], input[type=date], input[type=password], select, textarea {
   width: 100%; padding: 10px 12px; border: 2px solid #d1d5db; border-radius: 8px; font-size: 1rem; font-family: inherit;
   transition: border-color .2s, box-shadow .2s;
 }

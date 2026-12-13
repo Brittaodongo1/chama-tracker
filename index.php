@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/db.php';
+require_login();
 $title = 'Record Contribution';
 $page  = 'contribution';
 $members = members_list();

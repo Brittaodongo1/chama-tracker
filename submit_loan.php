@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/db.php';
+require_login();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: loans.php'); exit; }
 
 // 1. Retrieve

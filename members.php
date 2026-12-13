@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/db.php';
+require_login();
 $title = 'Add Member';
 $page  = 'member';
 include __DIR__ . '/header.php';

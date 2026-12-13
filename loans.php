@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/db.php';
+require_login();
 $title = 'Loan Application';
 $page  = 'loan';
 $members = members_list();
