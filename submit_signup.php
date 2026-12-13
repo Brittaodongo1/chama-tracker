@@ -25,14 +25,36 @@ if ($errors) show_result(false, 'Sign up failed', $errors, 'signup.php', 'Back t
 
 $email = $email === '' ? null : $email;
 
-// 3 & 4. Connect and insert with a prepared statement, then log the member in
+// 3 & 4. Connect and insert with a prepared statement (or set a password on a
+// member the treasurer already registered), then log the member in
 try {
-    $stmt = db()->prepare("INSERT INTO members (full_name, phone, email, password_hash, role, date_joined) VALUES (?, ?, ?, ?, ?, ?)");
     $hash = password_hash($password, PASSWORD_DEFAULT);
-    $stmt->bind_param('ssssss', $name, $phone, $email, $hash, $role, $joined);
-    $stmt->execute();
-    $memberId = $stmt->insert_id;
-    $stmt->close();
+
+    $chk = db()->prepare("SELECT id, full_name, password_hash FROM members WHERE phone = ?");
+    $chk->bind_param('s', $phone);
+    $chk->execute();
+    $existing = $chk->get_result()->fetch_assoc();
+    $chk->close();
+
+    if ($existing && empty($existing['password_hash'])) {
+        if (strcasecmp(trim($existing['full_name']), $name) !== 0) {
+            show_result(false, 'Sign up failed', ['That phone number is registered under a different name.'], 'signup.php', 'Back to form');
+        }
+        $stmt = db()->prepare("UPDATE members SET email = ?, password_hash = ?, role = ?, date_joined = ? WHERE id = ?");
+        $existingId = (int)$existing['id'];
+        $stmt->bind_param('ssssi', $email, $hash, $role, $joined, $existingId);
+        $stmt->execute();
+        $memberId = $existingId;
+        $stmt->close();
+    } elseif ($existing) {
+        show_result(false, 'Sign up failed', ['A member with that phone number already exists. Try logging in.'], 'login.php', 'Go to login');
+    } else {
+        $stmt = db()->prepare("INSERT INTO members (full_name, phone, email, password_hash, role, date_joined) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->bind_param('ssssss', $name, $phone, $email, $hash, $role, $joined);
+        $stmt->execute();
+        $memberId = $stmt->insert_id;
+        $stmt->close();
+    }
 
     session_regenerate_id(true);
     $_SESSION['member_id'] = $memberId;

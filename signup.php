@@ -7,7 +7,7 @@ include __DIR__ . '/header.php';
 ?>
 <section class="card">
   <h1>Create Account</h1>
-  <p class="sub">Sign up as a chama member, then log in with your phone number.</p>
+  <p class="sub">Sign up as a chama member, then log in with your phone number. If the treasurer already registered you, sign up with the same full name and phone number to set your password.</p>
 
   <form id="signupForm" action="submit_signup.php" method="POST" novalidate>
     <div class="field">

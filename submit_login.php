@@ -19,7 +19,11 @@ try {
     show_result(false, 'Login failed', ['Database error. Please try again later.'], 'login.php', 'Back to form');
 }
 
-if (!$member || empty($member['password_hash']) || !password_verify($password, $member['password_hash'])) {
+if ($member && empty($member['password_hash'])) {
+    show_result(false, 'Login failed', ['This account has no password yet. Sign up with the same phone number and full name to set one.'], 'signup.php', 'Go to sign up');
+}
+
+if (!$member || !password_verify($password, $member['password_hash'])) {
     show_result(false, 'Login failed', ['Invalid phone number or password.'], 'login.php', 'Back to form');
 }
 
