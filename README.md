@@ -2,7 +2,7 @@
 
 A web app for chama (savings group) treasurers to register members, record contributions and manage loan applications.
 
-**Live site:** https://YOUR-SITE-URL-HERE
+**Live site:** https://britta.kesug.com
 
 ## Features
 - Register members, record contributions, apply for loans
